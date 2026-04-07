@@ -1,0 +1,34 @@
+# ============================================
+# Test config — low thresholds to trigger alerts
+# ============================================
+
+thresholds:
+  cpu_percent: 5             # Very low — will almost certainly trigger
+  memory_percent: 10         # Very low — will almost certainly trigger
+  disk_percent: 20           # Very low — will almost certainly trigger
+  disk_paths:
+    - /
+  check_interval: 10
+
+email:
+  enabled: false             # Disabled for local testing
+
+healing:
+  enabled: true
+  clear_temp_files:
+    enabled: false
+  clear_journal_logs:
+    enabled: false
+  kill_zombies:
+    enabled: true
+  restart_failed_services:
+    enabled: false
+    services: []
+  kill_memory_hogs:
+    enabled: false
+
+logging:
+  file: "/tmp/healmon-test.log"
+  level: "DEBUG"
+  max_size_mb: 10
+  backup_count: 1

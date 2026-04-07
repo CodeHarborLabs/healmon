@@ -1,0 +1,94 @@
+# ============================================
+# healmon - Configuration
+# ============================================
+
+# --- Alert Thresholds ---
+thresholds:
+  cpu_percent: 85
+  memory_percent: 85
+  disk_percent: 90
+  disk_paths:
+    - /
+  check_interval: 60
+
+# --- Email Settings ---
+email:
+  enabled: true
+
+  # METHOD OPTIONS:
+  #   "direct" — No SMTP account needed! Just add receiver emails.
+  #              Bot connects directly to receiver's mail server.
+  #              Emails may land in spam (no SPF/DKIM).
+  #
+  #   "smtp"  — Use an SMTP account (Gmail, Outlook, etc.)
+  #              More reliable delivery but needs credentials.
+  method: "direct"
+
+  # For "direct" method — only these fields needed:
+  sender_email: "healmon@healmon.local"    # Can be anything
+  recipients:
+    - "your-email@gmail.com"
+
+  # For "smtp" method — also fill these:
+  # smtp_host: "smtp.gmail.com"
+  # smtp_port: 587
+  # use_tls: true
+  # sender_password: "your-app-password"
+
+  cooldown_minutes: 30
+
+# --- Webhook / Push Notifications (optional) ---
+webhook:
+  enabled: false
+
+  # TYPE OPTIONS:
+  #   "ntfy"   — Free push notifications. Zero signup.
+  #              Install ntfy app on phone, subscribe to your topic.
+  #
+  #   "custom" — Send JSON POST to any URL (Slack, Discord, etc.)
+  type: "ntfy"
+
+  # For ntfy:
+  topic: "my-server-alerts"       # Pick any unique topic name
+  server: "https://ntfy.sh"      # Or self-hosted ntfy server
+
+  # For custom webhook:
+  # type: "custom"
+  # url: "https://hooks.slack.com/services/xxx/yyy/zzz"
+  # headers:
+  #   Authorization: "Bearer your-token"
+
+# --- Self-Healing Actions ---
+healing:
+  enabled: true
+  clear_temp_files:
+    enabled: true
+    paths:
+      - /tmp
+      - /var/tmp
+    max_age_days: 7
+  clear_journal_logs:
+    enabled: true
+    keep_days: 7
+  kill_zombies:
+    enabled: true
+  restart_failed_services:
+    enabled: true
+    services:
+      - nginx
+      - postgresql
+      - redis
+  kill_memory_hogs:
+    enabled: false
+    threshold_percent: 50
+    whitelist:
+      - sshd
+      - systemd
+      - bash
+
+# --- Logging ---
+logging:
+  file: "/var/log/healmon.log"
+  level: "INFO"
+  max_size_mb: 50
+  backup_count: 3
